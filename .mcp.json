@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "plurk": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--env-file", ".env", "mcp-plurk"]
+    }
+  }
+}
