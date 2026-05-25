@@ -1,0 +1,32 @@
+[project]
+name = "mcp-plurk"
+version = "0.1.0"
+description = "A Plurk MCP server for reading and posting plurks"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp[cli]>=1.9.4",
+    "oauthlib>=3.2.2",
+]
+
+[project.scripts]
+mcp-plurk = "main:main"
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+only-include = ["main.py"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/main.py",
+    "/README.md",
+    "/pyproject.toml",
+    "/spec.md",
+]
