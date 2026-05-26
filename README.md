@@ -2,6 +2,10 @@
 
 A minimal Plurk MCP server for reading your timeline and posting while you work.
 
+**15 AI-callable tools** for Plurk timeline reading, posting, and OAuth management.
+
+[繁體中文](README.zh-TW.md)
+
 ## Features
 
 - `auth_status`: inspect app and token configuration state
