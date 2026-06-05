@@ -1,13 +1,14 @@
 [project]
 name = "mcp-plurk"
 version = "0.1.0"
-description = "A Plurk MCP server for reading and posting plurks"
+description = "An MCP server that wraps the Plurk API 2.0 into 15 AI-callable tools for reading and posting plurks"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14"
 authors = [
     { name = "Asgard AI Platform" },
 ]
+keywords = ["mcp", "plurk", "social-media", "ai-agent", "claude"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -21,6 +22,11 @@ dependencies = [
     "mcp[cli]>=1.9.4",
     "oauthlib>=3.2.2",
 ]
+
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-plurk"
+Repository = "https://github.com/asgard-ai-platform/mcp-plurk"
+Issues = "https://github.com/asgard-ai-platform/mcp-plurk/issues"
 
 [project.scripts]
 mcp-plurk = "main:main"

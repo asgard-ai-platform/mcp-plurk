@@ -1,5 +1,6 @@
 # MCP Plurk
 
+[![PyPI version](https://img.shields.io/pypi/v/mcp-plurk)](https://pypi.org/project/mcp-plurk/)
 [![Python versions](https://img.shields.io/pypi/pyversions/mcp-plurk)](https://pypi.org/project/mcp-plurk/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-plurk)](https://github.com/asgard-ai-platform/mcp-plurk/stargazers)
@@ -36,6 +37,18 @@ You need a valid Plurk app key and secret from a Plurk developer account. Refer 
 ## Quick Start
 
 ### Install
+
+```bash
+pip install mcp-plurk
+```
+
+Or use uv (no install needed):
+
+```bash
+uvx --from mcp-plurk mcp-plurk
+```
+
+Install from source:
 
 ```bash
 uv sync
