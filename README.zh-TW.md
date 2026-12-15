@@ -6,7 +6,73 @@
 
 [English](README.md)
 
-## 功能
+## 快速開始
+
+### 安裝
+
+```bash
+pip install mcp-plurk
+```
+
+或使用 uv（不需安裝）：
+
+```bash
+uvx mcp-plurk
+```
+
+或從原始碼安裝：
+
+```bash
+git clone https://github.com/asgard-ai-platform/mcp-plurk.git
+cd mcp-plurk
+uv sync
+```
+
+設定 Plurk app 憑證：
+
+```bash
+export PLURK_CONSUMER_KEY="your-consumer-key"
+export PLURK_CONSUMER_SECRET="your-consumer-secret"
+```
+
+### 搭配 Claude Code 使用
+
+透過 Claude CLI 新增 server：
+
+```bash
+claude mcp add --transport stdio plurk -- uvx mcp-plurk
+```
+
+或直接帶入環境變數：
+
+```bash
+claude mcp add --transport stdio plurk -e PLURK_CONSUMER_KEY=your_key -e PLURK_CONSUMER_SECRET=your_secret -- uvx mcp-plurk
+```
+
+若已在本機 clone 專案，Claude Code 會自動偵測 `.mcp.json` 設定，15 個工具即可立即使用。
+
+### 搭配 Claude Desktop 使用
+
+加入 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "plurk": {
+      "command": "uvx",
+      "args": ["mcp-plurk"],
+      "env": {
+        "PLURK_CONSUMER_KEY": "your-consumer-key",
+        "PLURK_CONSUMER_SECRET": "your-consumer-secret"
+      }
+    }
+  }
+}
+```
+
+需要 Python 3.14 以上；`uvx` 會自動取得相容的 Python 版本。
+
+## 工具（15）
 
 - `auth_status`: 檢查 app 與 token 設定狀態
 - `get_authorization_url`: 啟動 OAuth 並取得 Plurk 授權網址
@@ -88,26 +154,6 @@ http://localhost:8000/callback?oauth_token=...&oauth_verifier=...
 ```bash
 uv sync
 uv run mcp-plurk
-```
-
-## Claude Desktop MCP 設定
-
-```json
-{
-  "mcpServers": {
-    "plurk": {
-      "command": "uv",
-      "args": [
-        "run",
-        "mcp-plurk"
-      ],
-      "env": {
-        "PLURK_CONSUMER_KEY": "your-consumer-key",
-        "PLURK_CONSUMER_SECRET": "your-consumer-secret"
-      }
-    }
-  }
-}
 ```
 
 ## 備註

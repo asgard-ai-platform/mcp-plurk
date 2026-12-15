@@ -45,13 +45,7 @@ pip install mcp-plurk
 Or use uv (no install needed):
 
 ```bash
-uvx --from mcp-plurk mcp-plurk
-```
-
-Install from source:
-
-```bash
-uv sync
+uvx mcp-plurk
 ```
 
 Or install from source:
@@ -74,13 +68,13 @@ export PLURK_CONSUMER_SECRET="your-consumer-secret"
 Add the server via the Claude CLI:
 
 ```bash
-claude mcp add --transport stdio plurk -- uv run mcp-plurk
+claude mcp add --transport stdio plurk -- uvx mcp-plurk
 ```
 
 Or with the environment variables inline:
 
 ```bash
-claude mcp add --transport stdio plurk -e PLURK_CONSUMER_KEY=your_key -e PLURK_CONSUMER_SECRET=your_secret -- uv run mcp-plurk
+claude mcp add --transport stdio plurk -e PLURK_CONSUMER_KEY=your_key -e PLURK_CONSUMER_SECRET=your_secret -- uvx mcp-plurk
 ```
 
 If you clone the repo locally, the `.mcp.json` config will be auto-detected by Claude Code and all 15 tools become available immediately.
@@ -93,11 +87,8 @@ Add to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "plurk": {
-      "command": "uv",
-      "args": [
-        "run",
-        "mcp-plurk"
-      ],
+      "command": "uvx",
+      "args": ["mcp-plurk"],
       "env": {
         "PLURK_CONSUMER_KEY": "your-consumer-key",
         "PLURK_CONSUMER_SECRET": "your-consumer-secret"
